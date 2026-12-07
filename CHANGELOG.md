@@ -10,6 +10,30 @@ section, headed `[<PackageId> <version>]`, newest first.
 
 ## [Unreleased]
 
+## [ArturRios.Data.PostgreSql 4.0.4] - 2026-12-07
+
+### Changed
+
+- `Npgsql.EntityFrameworkCore.PostgreSQL` updated from 10.0.3 to 10.0.4.
+
+## [ArturRios.Data.Dapper 5.0.4] - 2026-12-07
+
+### Changed
+
+- `Dapper` updated from 2.1.89 to 2.1.100.
+
+## [ArturRios.Data.MongoDb 3.0.4] - 2026-12-07
+
+### Changed
+
+- `MongoDB.Driver` updated from 3.14.0 to 3.14.1.
+
+## [ArturRios.Data.DynamoDb 2.0.6] - 2026-12-07
+
+### Changed
+
+- `AWSSDK.DynamoDBv2` updated from 4.1.0.2 to 4.1.0.4.
+
 ## [ArturRios.Data.Export 3.0.0] - 2026-12-07
 
 ### Changed
@@ -888,7 +912,11 @@ The database schema is unchanged for `long` keys, so no migration is needed.
 - `Entity`, `ICrudRepository`, `IRangeRepository`, `IReadOnlyRepository` and `BaseDbContextOptions`, with XML
   documentation.
 
-[Unreleased]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Export@3.0.0...HEAD
+[Unreleased]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.PostgreSql@4.0.4...HEAD
+[ArturRios.Data.PostgreSql 4.0.4]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.PostgreSql@4.0.3...ArturRios.Data.PostgreSql@4.0.4
+[ArturRios.Data.Dapper 5.0.4]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Dapper@5.0.3...ArturRios.Data.Dapper@5.0.4
+[ArturRios.Data.MongoDb 3.0.4]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.MongoDb@3.0.3...ArturRios.Data.MongoDb@3.0.4
+[ArturRios.Data.DynamoDb 2.0.6]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.DynamoDb@2.0.5...ArturRios.Data.DynamoDb@2.0.6
 [ArturRios.Data.Export 3.0.0]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Export@2.2.3...ArturRios.Data.Export@3.0.0
 [ArturRios.Data.Export.Excel 2.2.0]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Export.Excel@2.1.2...ArturRios.Data.Export.Excel@2.2.0
 [ArturRios.Data.Relational.Core 5.0.4]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Relational.Core@5.0.3...ArturRios.Data.Relational.Core@5.0.4
