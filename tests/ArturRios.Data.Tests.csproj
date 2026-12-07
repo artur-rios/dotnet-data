@@ -13,7 +13,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="EphemeralMongo" Version="3.3.0"/>
+    <PackageReference Include="EphemeralMongo" Version="3.4.0"/>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15"/>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15"/>
     <PackageReference Include="AWSSDK.DynamoDBv2" Version="4.1.0.4" />
