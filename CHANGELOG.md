@@ -10,18 +10,24 @@ section, headed `[<PackageId> <version>]`, newest first.
 
 ## [Unreleased]
 
+## [ArturRios.Data.Export 3.0.0] - 2026-12-07
+
 ### Changed
 
-- `ArturRios.Data.Export`: **Breaking:** built on MessagePack 4.0.0 instead of 3.1.12.
-  `MessagePackOptions.SerializerOptions` is MessagePack's own `MessagePackSerializerOptions`, so options set there are
-  now MessagePack 4 options: v3's `MessagePackSerializerOptions.Standard`, `WithResolver` and the
-  `MessagePack.Resolvers` namespace (`ContractlessStandardResolver` and the rest) are gone, and LZ4 compression
-  (`WithCompression`) moved to the separate `MessagePack.LZ4` package. An application that references MessagePack 3
-  itself has to move to 4 with this release. The default options are MessagePack 4's contractless serialization,
+- **Breaking:** Built on MessagePack 4.0.0 instead of 3.1.12. `MessagePackOptions.SerializerOptions` is MessagePack's
+  own `MessagePackSerializerOptions`, so options set there are now MessagePack 4 options: v3's
+  `MessagePackSerializerOptions.Standard`, `WithResolver` and the `MessagePack.Resolvers` namespace
+  (`ContractlessStandardResolver` and the rest) are gone, and LZ4 compression (`WithCompression`) moved to the
+  separate `MessagePack.LZ4` package. An application that references MessagePack 3 itself has to move to 4 with this
+  release. The default options are MessagePack 4's contractless serialization,
   `new MessagePackSerializerOptions(MessagePackFormatterFactory.Default.WithContractless())`, which writes the same
   bytes the v3 contractless standard resolver did: an export is unchanged, and files exported before read the same.
-- `ArturRios.Data.Export.Excel`: depends on `ArturRios.Data.Export` 3.0.0. It exposes no MessagePack type, so nothing
-  changes for its callers.
+
+## [ArturRios.Data.Export.Excel 2.2.0] - 2026-12-07
+
+### Changed
+
+- Depends on `ArturRios.Data.Export` 3.0.0. It exposes no MessagePack type, so nothing changes for its callers.
 
 ## [ArturRios.Data.Relational.Core 5.0.4] - 2026-11-19
 
@@ -882,7 +888,9 @@ The database schema is unchanged for `long` keys, so no migration is needed.
 - `Entity`, `ICrudRepository`, `IRangeRepository`, `IReadOnlyRepository` and `BaseDbContextOptions`, with XML
   documentation.
 
-[Unreleased]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Relational.Core@5.0.4...HEAD
+[Unreleased]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Export@3.0.0...HEAD
+[ArturRios.Data.Export 3.0.0]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Export@2.2.3...ArturRios.Data.Export@3.0.0
+[ArturRios.Data.Export.Excel 2.2.0]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Export.Excel@2.1.2...ArturRios.Data.Export.Excel@2.2.0
 [ArturRios.Data.Relational.Core 5.0.4]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Relational.Core@5.0.3...ArturRios.Data.Relational.Core@5.0.4
 [ArturRios.Data.Sqlite 4.0.3]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.Sqlite@4.0.2...ArturRios.Data.Sqlite@4.0.3
 [ArturRios.Data.PostgreSql 4.0.3]: https://github.com/artur-rios/dotnet-data/compare/ArturRios.Data.PostgreSql@4.0.2...ArturRios.Data.PostgreSql@4.0.3
