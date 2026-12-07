@@ -57,7 +57,7 @@ public class OptionsDefaultsTests
     [Fact]
     public void GivenExplicitMessagePackSerializerOptions_WhenTheEffectiveOptionsAreRead_ThenTheyAreUsedAsIs()
     {
-        var explicitOptions = MessagePack.MessagePackSerializerOptions.Standard;
+        var explicitOptions = MessagePack.MessagePackSerializerOptions.Default;
         var options = new ArturRios.Data.Export.Configuration.MessagePackOptions { SerializerOptions = explicitOptions };
 
         Assert.Same(explicitOptions, options.Effective);
