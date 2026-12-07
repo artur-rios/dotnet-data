@@ -63,7 +63,7 @@ existing file untouched.
 | `Csv` | `CsvExporter<T>` | RFC 4180 quoting/escaping, configurable delimiter and encoding |
 | `Json` | `JsonExporter<T>` | a JSON array via `System.Text.Json` |
 | `Txt` | `TxtExporter<T>` | one line per record; `ToString()` or a custom line selector |
-| `MessagePack` | `MessagePackExporter<T>` | binary, contractless resolver — no attributes required |
+| `MessagePack` | `MessagePackExporter<T>` | binary, contractless (each record a map of its member names) — no attributes required |
 | `Excel` | *(add-on)* | requires `ArturRios.Data.Export.Excel` and `AddExcelExport()` |
 
 Resolving `ExportFormat.Excel` without the add-on registered throws a `NotSupportedException` that says
@@ -115,7 +115,8 @@ builder.Services.AddExport(options =>
 });
 ```
 
-Both `Json` and `MessagePack` also accept explicit `SerializerOptions`, used as-is when set.
+Both `Json` and `MessagePack` also accept explicit `SerializerOptions`, used as-is when set. For MessagePack these are
+MessagePack 4 options, such as `new MessagePackSerializerOptions(MessagePackFormatterFactory.Default.WithContractless())`.
 
 ## Documentation
 

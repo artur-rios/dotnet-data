@@ -4,7 +4,10 @@ using Microsoft.Extensions.Logging;
 
 namespace ArturRios.Data.Export.Exporters;
 
-/// <summary>Serializes the collection to MessagePack (the binary format) using the contractless resolver.</summary>
+/// <summary>
+///     Serializes the collection to MessagePack (the binary format), by default contractless: each record as a map of
+///     its member names, with no attributes required.
+/// </summary>
 /// <typeparam name="T">The record type.</typeparam>
 /// <param name="options">MessagePack options.</param>
 /// <param name="logger">Optional logger; see <see cref="ExporterBase{T}" />.</param>
