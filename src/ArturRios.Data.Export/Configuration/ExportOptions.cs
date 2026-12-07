@@ -1,7 +1,6 @@
 ﻿using System.Text;
 using System.Text.Json;
 using MessagePack;
-using MessagePack.Resolvers;
 
 namespace ArturRios.Data.Export.Configuration;
 
@@ -85,9 +84,14 @@ public class MessagePackOptions
     /// <summary>Explicit serializer options; when set, used as-is.</summary>
     public MessagePackSerializerOptions? SerializerOptions { get; set; }
 
-    /// <summary>The options actually used: caller-supplied, else contractless standard (no attributes required).</summary>
-    public MessagePackSerializerOptions Effective =>
-        SerializerOptions ?? MessagePackSerializerOptions.Standard.WithResolver(ContractlessStandardResolver.Instance);
+    /// <summary>
+    ///     The options actually used: caller-supplied, else MessagePack's default formatters with contractless
+    ///     serialization, which writes each record as a map of its member names and needs no attributes on the type.
+    /// </summary>
+    public MessagePackSerializerOptions Effective => SerializerOptions ?? Contractless;
+
+    private static readonly MessagePackSerializerOptions Contractless =
+        new(MessagePackFormatterFactory.Default.WithContractless());
 }
 
 /// <summary>Aggregate options for the core exporters, configured via <c>AddExport</c>.</summary>

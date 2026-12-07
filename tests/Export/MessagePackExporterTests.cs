@@ -44,8 +44,7 @@ public class MessagePackExporterTests
             .WriteAsync(input.Where(_ => true), stream, TestContext.Current.CancellationToken);
 
         Assert.True(result.Success);
-        var output = MessagePackSerializer.Deserialize<Widget[]>(stream.ToArray(), new MessagePackOptions().Effective,
-            TestContext.Current.CancellationToken);
+        var output = MessagePackSerializer.Deserialize<Widget[]>(stream.ToArray(), new MessagePackOptions().Effective);
         Assert.Equal(input, output);
     }
 

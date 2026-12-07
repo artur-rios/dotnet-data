@@ -10,6 +10,19 @@ section, headed `[<PackageId> <version>]`, newest first.
 
 ## [Unreleased]
 
+### Changed
+
+- `ArturRios.Data.Export`: **Breaking:** built on MessagePack 4.0.0 instead of 3.1.12.
+  `MessagePackOptions.SerializerOptions` is MessagePack's own `MessagePackSerializerOptions`, so options set there are
+  now MessagePack 4 options: v3's `MessagePackSerializerOptions.Standard`, `WithResolver` and the
+  `MessagePack.Resolvers` namespace (`ContractlessStandardResolver` and the rest) are gone, and LZ4 compression
+  (`WithCompression`) moved to the separate `MessagePack.LZ4` package. An application that references MessagePack 3
+  itself has to move to 4 with this release. The default options are MessagePack 4's contractless serialization,
+  `new MessagePackSerializerOptions(MessagePackFormatterFactory.Default.WithContractless())`, which writes the same
+  bytes the v3 contractless standard resolver did: an export is unchanged, and files exported before read the same.
+- `ArturRios.Data.Export.Excel`: depends on `ArturRios.Data.Export` 3.0.0. It exposes no MessagePack type, so nothing
+  changes for its callers.
+
 ## [ArturRios.Data.Relational.Core 5.0.4] - 2026-11-19
 
 ### Changed

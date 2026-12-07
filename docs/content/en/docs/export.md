@@ -71,7 +71,7 @@ Each exporter has two methods:
 | `Csv` | `CsvExporter<T>` | RFC 4180 quoting/escaping; configurable delimiter and encoding |
 | `Json` | `JsonExporter<T>` | a JSON array via `System.Text.Json` |
 | `Txt` | `TxtExporter<T>` | one line per record; `ToString()` or a custom line selector |
-| `MessagePack` | `MessagePackExporter<T>` | binary; contractless resolver, so no attributes required |
+| `MessagePack` | `MessagePackExporter<T>` | binary; contractless (each record a map of its member names), so no attributes required |
 | `Excel` | `ExcelExporter<T>` *(add-on)* | .xlsx via ClosedXML; requires `AddExcelExport()` |
 
 Resolving `ExportFormat.Excel` without the add-on registered throws a `NotSupportedException` naming the
@@ -141,7 +141,10 @@ builder.Services.AddExcelExport(options =>
 ```
 
 `Json` and `MessagePack` also accept explicit `SerializerOptions`, used as-is when set. MessagePack
-otherwise defaults to the contractless standard resolver.
+otherwise defaults to MessagePack 4's default formatters with contractless serialization:
+`new MessagePackSerializerOptions(MessagePackFormatterFactory.Default.WithContractless())`. It writes the same bytes the
+contractless standard resolver of MessagePack 3 did, so files exported before read the same. Compression (LZ4) is in
+the separate `MessagePack.LZ4` package in MessagePack 4.
 
 ## Notes
 
