@@ -56,10 +56,9 @@ skip, before a pull request can be merged. You can run it on your machine as wel
 container for the integration tests (unless `ARTURRIOS_DATA_MYSQL_TEST_CONNECTION` names a server already), fetches a
 Java runtime when there is none, and fails when a test skips.
 
-The `test` check (`ci/test.sh`) runs no test: it fails when `dotnet format --verify-no-changes` finds a file to
-reformat (run `dotnet format src/ArturRios.Data.sln` before pushing), when the solution does not build, and when a
-test has no `Category` trait, since none of the runs above would include it. Running the suite there too would only
-run it twice: each check runs in a container of its own, at the same time as the other, and cannot read its result.
+Before the tests, `coverage` runs `ci/test.sh`, which fails when `dotnet format --verify-no-changes` finds a file to
+reformat (run `dotnet format src/ArturRios.Data.sln` before pushing), when the solution does not build, and when a test
+has no `Category` trait, since none of the runs above would include it.
 
 ## Branching and pull requests
 
@@ -70,7 +69,7 @@ Branch off `develop` — `feature/<name>` for features, `fix/<name>` for fixes (
 `-` in the name) — and open a pull request back into `develop`. Renovate's `renovate/*` dependency-update branches are
 accepted into `develop` too, and `main` only receives `release/<x.y.z>` pull requests.
 
-Pull requests into `develop` and `main` must pass the `test` and `coverage` checks and the branch policy check, which
+Pull requests into `develop` and `main` must pass the `coverage` check and the branch policy check, which
 Jenkins runs (`yggdrasil.yml` and `ci/` describe them).
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/) with a lowercase subject, e.g.

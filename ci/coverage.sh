@@ -39,9 +39,8 @@ trap 'rm -rf "$tools"; services_cleanup' EXIT
 
 export DOTNET_NOLOGO=1 DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 
-# First the `test` check's whole work, ci/test.sh: restore, `dotnet format --verify-no-changes`, the Release build,
-# and a test without a Category trait fails. So this check alone does everything `test` does, and `test` can be
-# dropped from the catalog. The tests below run on that build (--no-build).
+# First ci/test.sh: restore, `dotnet format --verify-no-changes`, the Release build, and a test without a Category trait
+# fails. The tests below run on that build (--no-build).
 ci/test.sh
 
 ensure_java
