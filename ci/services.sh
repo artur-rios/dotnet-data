@@ -49,13 +49,36 @@ _services_dir() {
   fi
 }
 
-# _services_fetch <url> <sha256> <file>: downloads the url to the file and checks it, or fails naming it.
+# _services_fetch <url> <sha256> <file> <name>: puts the url's file at <file>, checked against the sha256, or fails
+# naming it. With YGG_DOWNLOAD_CACHE set (yggdrasil's download cache, kept per repository by the CI agent), the file is
+# kept there as <name>, which carries its version, and copied from there next time; the copy is checked against the
+# sha256 every time before it is used, as a download is, and one that does not match is fetched again. Without the
+# variable (on your machine, or an agent with no cache) it is downloaded each time, as before.
 _services_fetch() {
-  curl --fail --silent --show-error --location --retry 3 -o "$3" "$1"
-  if ! echo "$2  $3" | sha256sum --check --strict --status; then
-    echo "ci/services.sh: $1 does not match its pinned checksum" >&2
-    rm -f "$3"
+  local url=$1 sha256=$2 file=$3 name=$4 cached=""
+  if [ -n "${YGG_DOWNLOAD_CACHE:-}" ]; then
+    cached="$YGG_DOWNLOAD_CACHE/$name"
+    if [ -f "$cached" ] && cp "$cached" "$file" 2>/dev/null; then
+      if echo "$sha256  $file" | sha256sum --check --strict --status; then
+        echo "ci/services.sh: $name from the download cache (checksum verified)"
+        return 0
+      fi
+      echo "ci/services.sh: the cached $name does not match its pinned checksum; downloading it again" >&2
+      rm -f "$file" "$cached"
+    fi
+  fi
+  curl --fail --silent --show-error --location --retry 3 -o "$file" "$url"
+  if ! echo "$sha256  $file" | sha256sum --check --strict --status; then
+    echo "ci/services.sh: $url does not match its pinned checksum" >&2
+    rm -f "$file"
     return 1
+  fi
+  # Kept for the next run; a cache that cannot be written only costs the next run a download.
+  if [ -n "$cached" ]; then
+    if ! { mkdir -p "$YGG_DOWNLOAD_CACHE" && cp "$file" "$cached.$$" && mv -f "$cached.$$" "$cached"; } 2>/dev/null; then
+      rm -f "$cached.$$"
+      echo "ci/services.sh: could not keep $name in YGG_DOWNLOAD_CACHE ($YGG_DOWNLOAD_CACHE); going on without it" >&2
+    fi
   fi
 }
 
@@ -71,7 +94,7 @@ ensure_java() {
   echo "ci/services.sh: no java on the PATH; fetching the Temurin $JAVA_VERSION JRE (DynamoDB Local runs on it)"
   local tag=${JAVA_VERSION/+/%2B} file=${JAVA_VERSION/+/_}
   _services_fetch "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-$tag/OpenJDK17U-jre_x64_linux_hotspot_$file.tar.gz" \
-    "$JAVA_SHA256" "$_services_tools/jre.tar.gz"
+    "$JAVA_SHA256" "$_services_tools/jre.tar.gz" "temurin-jre-${file}-x64_linux.tar.gz"
   mkdir -p "$_services_tools/jre"
   tar -xzf "$_services_tools/jre.tar.gz" -C "$_services_tools/jre" --strip-components=1
   rm -f "$_services_tools/jre.tar.gz"
@@ -85,7 +108,7 @@ _services_docker() {
   _services_dir
   echo "ci/services.sh: no docker on the PATH; fetching the Docker $DOCKER_VERSION client"
   _services_fetch "https://download.docker.com/linux/static/stable/x86_64/docker-$DOCKER_VERSION.tgz" "$DOCKER_SHA256" \
-    "$_services_tools/docker.tgz"
+    "$_services_tools/docker.tgz" "docker-$DOCKER_VERSION-x86_64.tgz"
   # The client only: the engine is the one whose socket the check was given (docker: true).
   mkdir -p "$_services_tools/bin"
   tar -xzf "$_services_tools/docker.tgz" -C "$_services_tools/bin" --strip-components=1 docker/docker
