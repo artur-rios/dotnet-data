@@ -30,7 +30,7 @@
       Core 11 bump here needs a matching fork release first.
     -->
     <PackageReference Include="Microting.EntityFrameworkCore.MySql" Version="10.0.14"/>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.15"/>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16"/>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ArturRios.Data.Relational.Core\ArturRios.Data.Relational.Core.csproj"/>
