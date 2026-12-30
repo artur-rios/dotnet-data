@@ -6,7 +6,7 @@
 #                        with `java`, from JAVA_HOME or the PATH). The runner had Temurin 17 installed. A java already
 #                        there is used; otherwise the pinned Temurin JRE below is fetched, checked against its sha256
 #                        and JAVA_HOME pointed at it.
-#   start_mysql          the MySQL server of the integration tests: the workflows' `mysql:8.0` service container,
+#   start_mysql          the MySQL server of the integration tests: what the workflows' `mysql` service container was,
 #                        pinned. Started with the Docker engine the check is given (`docker: true` in yggdrasil.yml),
 #                        and ARTURRIOS_DATA_MYSQL_TEST_CONNECTION exported for the tests. When that variable is set
 #                        already (a server of your own), nothing is started. stop_mysql removes the server; the
@@ -34,8 +34,9 @@ JAVA_SHA256=5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009
 # renovate: datasource=docker depName=docker versioning=docker
 DOCKER_VERSION=29.10.2
 DOCKER_SHA256=6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9
-# The workflows' service was mysql:8.0; renovate.json keeps it on 8.0 and moves the patch and the digest.
-MYSQL_IMAGE=mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+# MySQL 9.7, the current long-term support line (the workflows' service was mysql:8.0, which reached its end of life in
+# April 2026); renovate.json keeps it on 9.7 and moves the patch and the digest.
+MYSQL_IMAGE=mysql:9.7.4@sha256:5f4a2cb7e07ec00c119d129fea05b4f6013017ff1967eec9754c33dbb076be96
 # The workflows' root password: a throwaway server that only this run can reach, not a secret.
 MYSQL_ROOT_PASSWORD=arturrios-data-ci
 
