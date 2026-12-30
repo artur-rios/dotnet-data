@@ -297,7 +297,7 @@ patch releases and keeps Pomelo's API and its MIT `MySqlConnector` driver (true 
 Two practical consequences:
 
 - The dependency is pinned to an exact fork version. The fork constrains
-  `Microsoft.EntityFrameworkCore.Relational` to `[10.0.10, 10.0.999]`, so moving this library to a
+  `Microsoft.EntityFrameworkCore.Relational` to `[10.0.16, 10.0.999]`, so moving this library to a
   future EF Core major requires a matching fork release first.
 - The provider type is not part of this package's public API — only `MySqlProvider` and
   `AddMySqlProvider()` are. If upstream Pomelo ships an EF Core 10 release, swapping back is an
