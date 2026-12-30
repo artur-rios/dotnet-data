@@ -71,7 +71,7 @@ Core 9 and has no EF Core 10 build; the fork tracks EF Core 10 patch releases an
 and its MIT `MySqlConnector` driver (true async, MariaDB support).
 
 The dependency is pinned to an exact fork version, because the fork constrains
-`Microsoft.EntityFrameworkCore.Relational` to `[10.0.10, 10.0.999]`. The EF Core provider is not part
+`Microsoft.EntityFrameworkCore.Relational` to `[10.0.16, 10.0.999]`. The EF Core provider is not part
 of this package's public API — only `MySqlProvider` and `AddMySqlProvider()` are — so if upstream
 Pomelo ships an EF Core 10 release, swapping back is an internal change here rather than a change to
 your code.
