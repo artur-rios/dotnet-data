@@ -52,7 +52,7 @@ touched.
 
 CI runs the suite once, in the `coverage` check (`ci/coverage.sh`): every test of the three kinds, with coverage
 collected, and the HTML report that the docs site serves at `/coverage-report/`. Every test must pass, and none may
-skip, before a pull request can be merged. You can run it on your machine as well, with Docker: it starts a MySQL 8.0
+skip, before a pull request can be merged. You can run it on your machine as well, with Docker: it starts a MySQL 9.7
 container for the integration tests (unless `ARTURRIOS_DATA_MYSQL_TEST_CONNECTION` names a server already), fetches a
 Java runtime when there is none, and fails when a test skips.
 

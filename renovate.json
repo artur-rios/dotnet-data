@@ -14,7 +14,7 @@
   ],
   "packageRules": [
     {
-      "description": "The workflows' MySQL service was mysql:8.0: stay on 8.0, and take its patches and digests.",
+      "description": "The integration tests run against MySQL 9.7, the current long-term support line (8.0, the workflows' service, reached its end of life in April 2026 and its image stopped at 8.0.46): stay on 9.7, and take its patches and digests. The next line is the owner's decision, like this one was.",
       "matchManagers": ["custom.regex"],
       "matchDepNames": ["mysql"],
       "matchUpdateTypes": ["major", "minor"],
