@@ -20,15 +20,20 @@
 # Renovate follows the versions (the comment above each, and the image through renovate.json's MySQL rule), not the
 # checksums: when it moves the JRE or the Docker client, copy the new file's sha256 here by hand (Adoptium's release
 # page lists the JRE's; download.docker.com publishes none for the static Docker client, so that one is taken from the
-# download, over HTTPS, as yggdrasil's ci/tools.sh does).
+# download, over HTTPS, as yggdrasil's ci/tools.sh does). The JRE's release name (JAVA_RELEASE) is by hand too.
 
 # Regex versioning: Adoptium's versions are 17.0.21+9, and the build after the + counts (semver would ignore it).
 # renovate: datasource=java-version depName=java-jre versioning=regex:^(?<major>\d+)\.(?<minor>\d+)\.(?<patch>\d+)\+(?<build>\d+)$
-JAVA_VERSION=17.0.21+9
-JAVA_SHA256=9f41bf88c7900c7097444a1bdeb84146ae692bc08842490ab098063c74bf9a8a
+JAVA_VERSION=17.0.21+100000002
+# Adoptium's name for that version's release, by hand like the checksum, as <version>=<release>: the two differ in a
+# patch release (17.0.21.1+2 reaches Renovate as 17.0.21+100000002, the semver of Adoptium's API), and the download's
+# address is made of the release's name. ensure_java refuses a JAVA_RELEASE written for another version, so a move of
+# the version alone fails the check instead of fetching the old JRE again.
+JAVA_RELEASE=17.0.21+100000002=17.0.21.1+2
+JAVA_SHA256=5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009
 # renovate: datasource=docker depName=docker versioning=docker
-DOCKER_VERSION=29.9.2
-DOCKER_SHA256=9ac225999fd5e863f7694c728ef23d480616b1e5639328fa309befd4243d69eb
+DOCKER_VERSION=29.10.2
+DOCKER_SHA256=6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9
 # The workflows' service was mysql:8.0; renovate.json keeps it on 8.0 and moves the patch and the digest.
 MYSQL_IMAGE=mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
 # The workflows' root password: a throwaway server that only this run can reach, not a secret.
@@ -91,10 +96,15 @@ ensure_java() {
   command -v java >/dev/null 2>&1 && return 0
   _services_x86_64 "Java runtime" || return 1
   _services_dir
-  echo "ci/services.sh: no java on the PATH; fetching the Temurin $JAVA_VERSION JRE (DynamoDB Local runs on it)"
-  local tag=${JAVA_VERSION/+/%2B} file=${JAVA_VERSION/+/_}
+  local release=${JAVA_RELEASE#*=}
+  if [ "${JAVA_RELEASE%%=*}" != "$JAVA_VERSION" ]; then
+    echo "ci/services.sh: JAVA_RELEASE ($JAVA_RELEASE) is not for JAVA_VERSION $JAVA_VERSION: write the release's name and JAVA_SHA256 for it" >&2
+    return 1
+  fi
+  echo "ci/services.sh: no java on the PATH; fetching the Temurin $release JRE (DynamoDB Local runs on it)"
+  local tag=${release/+/%2B} file=${release/+/_}
   _services_fetch "https://github.com/adoptium/temurin17-binaries/releases/download/jdk-$tag/OpenJDK17U-jre_x64_linux_hotspot_$file.tar.gz" \
-    "$JAVA_SHA256" "$_services_tools/jre.tar.gz" "temurin-jre-${file}-x64_linux.tar.gz"
+    "$JAVA_SHA256" "$_services_tools/jre.tar.gz" "temurin-jre-${file}-x64_linux.tar.gz" || return 1
   mkdir -p "$_services_tools/jre"
   tar -xzf "$_services_tools/jre.tar.gz" -C "$_services_tools/jre" --strip-components=1
   rm -f "$_services_tools/jre.tar.gz"
