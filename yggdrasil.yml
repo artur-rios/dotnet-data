@@ -10,7 +10,7 @@
 checks:
   coverage:                              # format, build and test categories (ci/test.sh), then every test, once,
                                          # with coverage, and the HTML report (ci/coverage.sh)
-    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
+    image: mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60
     run: ci/coverage.sh
     # What the build, the format check and the tests read: the projects and tests, the solution, MSBuild and NuGet
     # config, the SDK pin, the analyzers' .editorconfig, line endings (.gitattributes) and the scripts. A deploy of
@@ -29,6 +29,6 @@ deploy:
 
 publish:
   nuget:                                 # on the owner's version tag: packed here with no credential, pushed later
-    image: mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d
+    image: mcr.microsoft.com/dotnet/sdk:10.0.405@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60
     run: ci/pack.sh                      # only the package RELEASE_TAG (<PackageId>@<version>) names, at that version
     packages: "artifacts/*.nupkg"
